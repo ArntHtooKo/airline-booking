@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Airline Booking
 
-## Getting Started
+A flight booking web app built with Next.js and MongoDB. Browse flight schedules, book a seat, view your bookings, and cancel a booking.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Browse flight schedules (flight number, route, departure and arrival times, price, capacity)
+- Book a flight with passenger details
+- Generated booking reference (2 letters and 4 digits) with a confirmation screen
+- View and cancel existing bookings
+- Seed script that loads sample schedules
+
+## Tech stack
+
+- Next.js (App Router) and React, written in TypeScript
+- MongoDB with the official Node.js driver
+- PostCSS for styling
+
+## Project structure
+
+```
+app/api/        Route handlers: schedules, book, mybookings, cancel, test
+app/page.tsx    Main page
+components/     BookingModal, BookingConfirmation, Icons
+lib/mongodb.ts  MongoDB connection
+models/         Schedule and Passenger types
+scripts/        Seed and check scripts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Prerequisites:** Node.js 20+ and a MongoDB database (local or MongoDB Atlas)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create `.env.local` in the project root:
+   ```
+   MONGODB_URI=your-mongodb-connection-string
+   ```
+3. Load sample flight schedules (optional):
+   ```bash
+   npm run seed
+   ```
+4. Start the development server and open http://localhost:3000:
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+## API routes
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Purpose |
+|---|---|
+| `/api/schedules` | List flight schedules |
+| `/api/book` | Create a booking |
+| `/api/mybookings` | List a passenger's bookings |
+| `/api/cancel` | Cancel a booking |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Action |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build for production |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
+| `npm run seed` | Load sample schedules |
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Arnt Htoo Ko: Bachelor of Information Science (CS and IT double major), Massey University
